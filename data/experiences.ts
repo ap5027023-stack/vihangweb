@@ -1,0 +1,68 @@
+import type { Experience } from "@/lib/types";
+
+export const experiences: Experience[] = [
+  {
+    slug: "heritage",
+    title: "Heritage and history",
+    kicker: "Stories behind the stone",
+    description:
+      "Walk through Mughal-era Agra with context, not just dates: who built what, and why it still matters.",
+    size: "wide",
+    image: "/images/taj-mahal-riverside-sunset.jpg",
+    imageAlt: "The Taj Mahal and a neighbouring monument across the riverbank at sunset",
+  },
+  {
+    slug: "food",
+    title: "Local food exploration",
+    kicker: "Eat like Agra eats",
+    description: "Street snacks, sweets and home-style flavours, guided by someone who eats here every day.",
+    size: "tall",
+    image: "",
+    imageAlt: "A sweet shop counter in Agra",
+  },
+  {
+    slug: "culture",
+    title: "Cultural experiences",
+    kicker: "People and traditions",
+    description: "Festivals, crafts and customs explained with respect and curiosity.",
+    size: "standard",
+    image: "/images/folk-musicians.jpg",
+    imageAlt: "Two musicians in bright turbans playing wind instruments during a live performance",
+  },
+  {
+    slug: "markets",
+    title: "Market exploration",
+    kicker: "Lanes, colour, conversation",
+    description: "Navigate the bazaars with confidence, and learn how to shop fairly and comfortably.",
+    size: "standard",
+    image: "/images/flower-market-lane.jpg",
+    imageAlt: "A market lane hung with marigold and flower garlands, with shoppers walking through",
+  },
+  {
+    slug: "photography",
+    title: "Photography experiences",
+    kicker: "Find the frame",
+    description: "Quiet viewpoints and good light, with time to actually take the photograph.",
+    size: "standard",
+    image: "",
+    imageAlt: "A photographer framing the Taj Mahal at dawn",
+  },
+  {
+    slug: "city-tours",
+    title: "Personalized city tours",
+    kicker: "Built around you",
+    description: "Tell us what you enjoy. We shape the route, timing and pace to match.",
+    size: "standard",
+    image: "",
+    imageAlt: "A small group walking through old Agra",
+  },
+  {
+    slug: "full-day",
+    title: "Full-day Agra experiences",
+    kicker: "From sunrise to supper",
+    description: "A complete day that blends monuments, markets, food and downtime.",
+    size: "standard",
+    image: "",
+    imageAlt: "A full day itinerary in Agra",
+  },
+];

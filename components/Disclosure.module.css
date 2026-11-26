@@ -1,0 +1,30 @@
+.details { border-top: 1px solid rgba(183, 154, 91, 0.7); }
+.card { background: #fffdf8; border: 1px solid rgba(27, 27, 25, 0.12); border-radius: var(--radius-lg); padding-inline: 16px; }
+
+.summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.summary::-webkit-details-marker { display: none; }
+
+.chev {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--terracotta);
+  border-bottom: 2px solid var(--terracotta);
+  transform: rotate(45deg);
+  transition: transform 0.25s var(--ease);
+  flex: none;
+  margin-right: 4px;
+}
+.details[open] .chev { transform: rotate(-135deg); }
+
+.body { padding-bottom: 14px; display: grid; gap: 10px; font-size: 0.92rem; color: var(--muted); }

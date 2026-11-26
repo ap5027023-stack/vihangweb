@@ -1,0 +1,104 @@
+.home { display: grid; gap: 18px; }
+
+.draft {
+  font-size: 0.78rem;
+  padding: 8px 12px;
+  background: var(--beige);
+  border-left: 2px solid var(--terracotta);
+  border-radius: 2px;
+}
+
+/* ---- hero card ---- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(270px, 36svh, 440px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  color: var(--ivory);
+  background: var(--forest);
+  isolation: isolate;
+}
+.bg { position: absolute; inset: 0; z-index: -1; }
+.bg > div { border-radius: 0; }
+
+.copy { display: grid; gap: 8px; padding: 16px; width: 100%; }
+.eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+.copy h1 { max-width: 15ch; }
+.text { font-size: 0.92rem; max-width: 34rem; color: rgba(247, 242, 232, 0.92); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.actions { display: flex; gap: 10px; margin-top: 4px; }
+.actions > * { flex: 0 1 auto; }
+.trust { display: none; font-size: 0.78rem; color: rgba(247, 242, 232, 0.8); padding-top: 10px; border-top: 1px solid rgba(183, 154, 91, 0.6); }
+
+/* ---- quick tiles (like an app home) ---- */
+.mainTiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.moreTiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+  padding: 10px 6px;
+  background: var(--paper);
+  border: 1px solid rgba(27, 27, 25, 0.1);
+  border-radius: var(--radius-lg);
+}
+
+.big, .small { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-weight: 600; transition: transform 0.2s var(--ease), background 0.2s var(--ease); }
+.big:active, .small:active { transform: scale(0.96); }
+
+.big {
+  min-height: 92px;
+  padding: 12px 4px;
+  justify-content: center;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  background: var(--paper);
+  border: 1px solid rgba(27, 27, 25, 0.1);
+  border-radius: var(--radius-lg);
+}
+
+.small { padding: 8px 2px; font-size: 0.74rem; font-weight: 500; color: var(--muted); line-height: 1.2; }
+
+.ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--beige); color: var(--forest); }
+.small .ico { width: 42px; height: 42px; background: transparent; border: 1px solid var(--gold); }
+.big:hover .ico { background: var(--forest); color: var(--ivory); }
+
+/* ---- sections ---- */
+.rowHead { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.rowHead h2, .how h2 { font-size: 1.3rem; }
+.rowHead a { font-size: 0.88rem; font-weight: 600; color: var(--terracotta-dark); min-height: 44px; display: inline-flex; align-items: center; }
+
+.place { display: grid; gap: 8px; }
+.placeName { font-weight: 600; font-size: 0.92rem; }
+
+.how { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(183, 154, 91, 0.7); }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.steps li { display: grid; gap: 4px; align-content: start; }
+.steps p { font-size: 0.9rem; line-height: 1.35; }
+.num { font-family: var(--font-heading); font-size: 1.9rem; line-height: 1; color: var(--terracotta); }
+
+/* ---- tablet ---- */
+@media (min-width: 720px) {
+  .hero { min-height: 400px; }
+  .trust { display: block; }
+  .copy { padding: 28px; gap: 12px; }
+  .text { font-size: 1.05rem; -webkit-line-clamp: unset; display: block; }
+  .big { min-height: 108px; font-size: 0.92rem; }
+  .how { grid-template-columns: 180px 1fr; align-items: start; }
+  .steps { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---- desktop: hero left, tiles right ---- */
+@media (min-width: 1024px) {
+  .home { grid-template-columns: 1.55fr 1fr; gap: 24px; }
+  .draft, .popular, .how { grid-column: 1 / -1; }
+  .hero { min-height: 540px; }
+  .copy { padding: 40px; max-width: 40rem; }
+  .side { align-self: stretch; display: flex; }
+  .side nav { display: flex; flex-direction: column; justify-content: space-between; width: 100%; gap: 16px; }
+  .mainTiles { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 14px; flex: 1; }
+  .big { min-height: 120px; font-size: 1.02rem; }
+  .moreTiles { margin-top: 0; padding: 16px 10px; }
+  .small { font-size: 0.82rem; }
+}

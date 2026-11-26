@@ -1,0 +1,6 @@
+.header { display: grid; gap: 6px; margin-bottom: 16px; max-width: 40rem; }
+.intro { color: var(--muted); font-size: 0.95rem; }
+@media (min-width: 1024px) {
+  .header { margin-bottom: 28px; gap: 10px; }
+  .intro { font-size: 1.05rem; }
+}

@@ -1,0 +1,58 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: var(--beige);
+  border-radius: var(--radius);
+}
+
+.img {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+:global(.zoom-parent):hover .img {
+  transform: scale(1.04);
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(31, 58, 46, 0.05) 0 12px,
+      rgba(31, 58, 46, 0.09) 12px 24px
+    ),
+    #d9cfb8;
+}
+
+/* Photos with overlaid text get a dark placeholder so text stays legible. */
+.dark .placeholder {
+  align-items: flex-start;
+  background:
+    repeating-linear-gradient(135deg, rgba(247, 242, 232, 0.04) 0 12px, rgba(247, 242, 232, 0.08) 12px 24px),
+    var(--forest-2);
+}
+
+.caption {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--forest);
+  background: rgba(247, 242, 232, 0.85);
+  padding: 0.3rem 0.55rem;
+  border-radius: 2px;
+}
+
+/* Legibility scrim over photography only (not decorative). */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(27, 27, 25, 0.4) 0%, rgba(27, 27, 25, 0.1) 30%, rgba(27, 27, 25, 0.88) 100%);
+  pointer-events: none;
+}

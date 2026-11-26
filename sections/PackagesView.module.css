@@ -1,0 +1,21 @@
+.card { display: grid; align-content: start; background: var(--paper); border: 1px solid rgba(27, 27, 25, 0.12); border-radius: var(--radius-lg); overflow: hidden; }
+.card > div:first-child { border-radius: 0; }
+
+.body { padding: 16px; display: grid; gap: 12px; align-content: start; }
+.duration { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta-dark); margin-top: 4px; }
+.summary { font-size: 0.92rem; color: var(--muted); }
+
+.label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 6px; }
+.list { display: grid; gap: 4px; }
+.list li { position: relative; padding-left: 16px; }
+.list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 7px; height: 1px; background: var(--gold); }
+.yes li::before { background: var(--forest); }
+.no li::before { background: var(--terracotta); }
+
+.custom { padding: 10px 12px; background: var(--beige); border-left: 2px solid var(--gold); font-size: 0.88rem; color: var(--charcoal); }
+
+.foot { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(183, 154, 91, 0.7); }
+.from { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.price { font-family: var(--font-heading); font-size: 1.45rem; }
+.price span { font-family: var(--font-body); font-size: 0.82rem; color: var(--muted); }
+.note { font-size: 0.74rem; color: var(--muted); }

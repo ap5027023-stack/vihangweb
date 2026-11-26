@@ -1,0 +1,27 @@
+.tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  color: var(--ivory);
+  background: var(--forest);
+}
+.tile > div:first-child { border-radius: 0; position: absolute; inset: 0; }
+
+.text { position: absolute; inset: auto 0 0 0; padding: 16px; display: grid; gap: 4px; z-index: 1; }
+.kicker { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.text h3 { color: #fff; }
+.desc { font-size: 0.88rem; color: rgba(247, 242, 232, 0.9); }
+
+@media (min-width: 720px) {
+  .tile { aspect-ratio: 4 / 3; }
+  .wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+}
+
+@media (min-width: 1100px) {
+  .tile, .wide { aspect-ratio: auto; }
+  .wide { grid-column: span 4; }
+  .tall { grid-row: span 2; grid-column: span 2; }
+  .standard { grid-column: span 2; }
+  .text { padding: 22px; }
+}

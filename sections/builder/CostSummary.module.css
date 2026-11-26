@@ -1,0 +1,20 @@
+.box { display: grid; gap: 10px; background: var(--paper); border: 1px solid rgba(27, 27, 25, 0.12); border-radius: var(--radius-lg); padding: 16px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.head h3 { font-size: 1.1rem; }
+.badge { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; border: 1px solid var(--gold); border-radius: 999px; color: var(--charcoal); }
+
+.lines { display: grid; gap: 8px; font-size: 0.88rem; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.lines small { display: block; font-size: 0.74rem; color: var(--muted); }
+.lines strong { font-weight: 600; white-space: nowrap; }
+
+.total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px solid rgba(183, 154, 91, 0.7); }
+.total strong { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 500; }
+.per { font-size: 0.82rem; color: var(--muted); }
+
+.meter { height: 6px; background: var(--beige); border-radius: 3px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--forest); border-radius: 3px; transition: width 0.4s var(--ease); }
+.meter .over { background: var(--terracotta); }
+.budget { font-size: 0.85rem; font-weight: 600; color: var(--forest); }
+.overText { color: var(--terracotta-dark); }
+.fine { font-size: 0.74rem; color: var(--muted); line-height: 1.45; }

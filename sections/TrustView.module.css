@@ -1,0 +1,23 @@
+.grid { display: grid; gap: 10px; align-items: start; }
+.dl { display: grid; gap: 10px; }
+.dl dt { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta-dark); font-weight: 600; }
+.dl dd { margin: 0; color: var(--charcoal); overflow-wrap: anywhere; }
+.links { display: grid; gap: 2px; }
+.links a { display: flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--forest); }
+.checks { display: grid; gap: 12px; }
+.checkLabel { font-weight: 600; color: var(--charcoal); }
+
+.stories { margin-top: 28px; display: grid; gap: 12px; }
+.stories h2 { font-size: 1.4rem; }
+.empty { display: flex; gap: 14px; padding: 18px; border: 1px dashed var(--gold); border-radius: var(--radius-lg); background: rgba(235, 226, 208, 0.4); }
+.empty h3 { margin-bottom: 4px; }
+.empty p { color: var(--muted); font-size: 0.92rem; }
+.mark { font-family: var(--font-heading); font-size: 4rem; line-height: 0.7; color: var(--terracotta); }
+.wa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-weight: 600; color: var(--forest); }
+.quotes { display: grid; gap: 14px; }
+.quotes blockquote { margin: 0; padding-top: 12px; border-top: 2px solid var(--forest); display: grid; gap: 8px; }
+.quotes p { font-family: var(--font-heading); font-size: 1.2rem; line-height: 1.35; }
+.quotes footer { font-size: 0.88rem; color: var(--muted); }
+
+@media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .stories { margin-top: 48px; } .quotes { grid-template-columns: repeat(3, 1fr); } }
