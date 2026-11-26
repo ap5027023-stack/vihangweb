@@ -7,6 +7,7 @@ import { destinations } from "@/data/destinations";
 import { experiences } from "@/data/experiences";
 import { formatPrice } from "@/lib/format";
 import { addDays, fmtDate, unitLabel, type Estimate, type Selection } from "@/lib/builder";
+import TravellerPrefs from "../TravellerPrefs";
 import styles from "./PackageBuilder.module.css";
 
 export interface StepProps {
@@ -72,6 +73,17 @@ export function StepPlaces({ sel, set }: StepProps) {
           />
         ))}
       </div>
+      <TravellerPrefs
+        idPrefix="builder"
+        value={sel.prefs}
+        onChange={(prefs) => set({ prefs })}
+        onApply={(places, exps) =>
+          set({
+            destinations: [...new Set([...sel.destinations, ...places])],
+            activities: [...new Set([...sel.activities, ...exps])],
+          })
+        }
+      />
     </>
   );
 }

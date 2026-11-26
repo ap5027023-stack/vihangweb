@@ -2,6 +2,7 @@ import { activityInfo, builderConfig, extras, hotels, meals, placeInfo, transpor
 import { destinations } from "@/data/destinations";
 import { experiences } from "@/data/experiences";
 import { formatPrice } from "@/lib/format";
+import { emptyPrefs, prefsLines, type TravellerPrefsValue } from "@/lib/prefs";
 
 export interface Selection {
   destinations: string[];
@@ -16,6 +17,7 @@ export interface Selection {
   transport: string;
   extras: string[];
   budget: number;
+  prefs: TravellerPrefsValue;
 }
 
 export const emptySelection: Selection = {
@@ -31,6 +33,7 @@ export const emptySelection: Selection = {
   transport: "none",
   extras: [],
   budget: builderConfig.budget.default,
+  prefs: emptyPrefs,
 };
 
 export interface CostLine {
@@ -245,6 +248,7 @@ export function enquiryMessage(
     "Itinerary:",
     ...plan.days.map((day) => `Day ${day.n}${day.dateLabel ? ` (${day.dateLabel})` : ""}: ${day.items.length ? day.items.map((i) => `${i.title} [${i.slot}]`).join("; ") : "Flexible day"}`),
     "",
+    ...(prefsLines(sel.prefs).length ? [...prefsLines(sel.prefs), ""] : []),
     `My budget: ${money(sel.budget)}`,
     `Estimate shown: ${money(est.total)} (${money(est.perPerson)} per person)${builderConfig.ratesArePlaceholder ? " - indicative only, not a quote" : ""}`,
   ];

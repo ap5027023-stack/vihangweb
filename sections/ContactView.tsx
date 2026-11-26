@@ -6,12 +6,14 @@ import Icon from "@/components/Icon";
 import ViewHeader from "@/components/ViewHeader";
 import Disclosure from "@/components/Disclosure";
 import { site } from "@/data/site";
+import { emptyPrefs, prefsLines, type TravellerPrefsValue } from "@/lib/prefs";
 import { whatsappLink } from "@/lib/whatsapp";
+import TravellerPrefs from "./TravellerPrefs";
 import styles from "./ContactView.module.css";
 
 const interestOptions = ["Heritage and history", "Local food", "Culture and craft", "Markets", "Photography", "Full-day experience"];
 
-function buildMessage(data: FormData, interests: string[]): string {
+function buildMessage(data: FormData, interests: string[], prefs: TravellerPrefsValue): string {
   const get = (k: string) => String(data.get(k) ?? "").trim();
   const lines = [
     `Hello ${site.name}, I would like to plan a trip to Agra.`,
@@ -25,18 +27,20 @@ function buildMessage(data: FormData, interests: string[]): string {
     `Interests: ${interests.length ? interests.join(", ") : "Not specified"}`,
   ];
   if (get("requirements")) lines.push(`Special requirements: ${get("requirements")}`);
+  lines.push(...prefsLines(prefs));
   if (get("message")) lines.push("", get("message"));
   return lines.join("\n");
 }
 
 export default function ContactView() {
   const [interests, setInterests] = useState<string[]>([]);
+  const [prefs, setPrefs] = useState<TravellerPrefsValue>(emptyPrefs);
 
   const toggle = (v: string) => setInterests((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]));
 
   const send = (channel: "whatsapp" | "email", form: HTMLFormElement) => {
     if (!form.reportValidity()) return;
-    const message = buildMessage(new FormData(form), interests);
+    const message = buildMessage(new FormData(form), interests, prefs);
     if (channel === "whatsapp") {
       window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
     } else {
@@ -114,6 +118,8 @@ export default function ContactView() {
             ))}
           </div>
         </fieldset>
+
+        <TravellerPrefs value={prefs} onChange={setPrefs} idPrefix="contact" />
 
         <div className={styles.field}>
           <label htmlFor="requirements">Special requirements</label>
